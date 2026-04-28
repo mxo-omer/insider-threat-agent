@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Alerts{% endblock %}
+{% block page_title %}Alerts{% endblock %}
+{% block page_sub %}<span id="alerts-subtitle">—</span> alerts today &mdash; sorted by severity{% endblock %}
+
+{% block content %}
+
+<div class="panel">
+    <div class="panel-head">
+        <span class="panel-title">Alert Feed</span>
+        <span class="panel-count" id="alert-count">— alerts</span>
+    </div>
+
+    <div style="padding: 10px 14px; border-bottom: 1px solid var(--border);">
+        <div class="filter-bar" style="margin:0;">
+            <button class="filter-tab active" data-filter="all">All</button>
+            <button class="filter-tab" data-filter="critical">&#128308; Critical</button>
+            <button class="filter-tab" data-filter="high">&#128992; High</button>
+            <button class="filter-tab" data-filter="medium">&#128993; Medium</button>
+            <button class="filter-tab" data-filter="info">&#128309; Info</button>
+        </div>
+    </div>
+
+    <div id="alert-list"></div>
+    <div class="empty-state" id="no-alerts" style="display:none;">No alerts match the selected filter.</div>
+</div>
+
+{% endblock %}

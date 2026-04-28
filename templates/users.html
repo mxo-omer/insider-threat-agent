@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Users &amp; Identities{% endblock %}
+{% block page_title %}Users &amp; Identities{% endblock %}
+{% block page_sub %}<span id="users-subtitle">—</span> monitored identities across all departments{% endblock %}
+
+{% block content %}
+
+<div class="panel">
+    <div class="panel-head">
+        <span class="panel-title">Identity Risk Registry</span>
+        <span class="panel-count" id="user-count">— users</span>
+    </div>
+
+    <div style="padding: 12px 14px; border-bottom: 1px solid var(--border); display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <div class="filter-bar" style="margin:0; gap:6px;">
+            <button class="filter-tab active" data-filter="all">All</button>
+            <button class="filter-tab" data-filter="critical">&#128308; Critical</button>
+            <button class="filter-tab" data-filter="high">&#128992; High</button>
+            <button class="filter-tab" data-filter="medium">&#128993; Medium</button>
+            <button class="filter-tab" data-filter="low">&#128994; Low</button>
+        </div>
+        <div class="filter-spacer"></div>
+        <div class="search-box">
+            <span class="search-icon">&#128269;</span>
+            <input class="search-input" id="user-search" type="text" placeholder="Search users...">
+        </div>
+    </div>
+
+    <table class="users-table">
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Department</th>
+                <th>Risk Level</th>
+                <th>Risk Score</th>
+                <th>Last Seen</th>
+                <th>Active Agents</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="user-tbody"></tbody>
+    </table>
+    <div class="empty-state" id="no-users" style="display:none;">No users match the current filters.</div>
+</div>
+
+{% endblock %}

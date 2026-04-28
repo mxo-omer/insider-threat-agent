@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block page_sub %}Real-time insider threat monitoring &mdash; <span id="stat-users">—</span> users under surveillance{% endblock %}
+
+{% block content %}
+
+<div class="stat-grid">
+    <div class="stat-card c-accent">
+        <div class="stat-label">Total Users Monitored</div>
+        <div class="stat-val" id="stat-total-users">—</div>
+        <div class="stat-note">&#8593; 12 added this week</div>
+    </div>
+    <div class="stat-card c-crit">
+        <div class="stat-label">Active Investigations</div>
+        <div class="stat-val" id="stat-investigations">—</div>
+        <div class="stat-note">3 escalated to HR</div>
+    </div>
+    <div class="stat-card c-high">
+        <div class="stat-label">High Risk Users</div>
+        <div class="stat-val" id="stat-high-risk">—</div>
+        <div class="stat-note">&#8593; 2 since yesterday</div>
+    </div>
+    <div class="stat-card c-med">
+        <div class="stat-label">Alerts Today</div>
+        <div class="stat-val" id="stat-alerts">—</div>
+        <div class="stat-note">9 require immediate action</div>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-head">
+        <span class="panel-title">Risk Overview &mdash; Top Threats</span>
+        <span class="panel-count" id="risky-count">— users</span>
+    </div>
+    <table class="risk-table">
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Department</th>
+                <th>Risk Score</th>
+                <th>Top Signal</th>
+                <th>Last Activity</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="risky-tbody"></tbody>
+    </table>
+</div>
+
+<div class="panel">
+    <div class="panel-head">
+        <span class="panel-title">Recent Behavioral Events</span>
+        <span class="panel-count" id="events-count">— events</span>
+    </div>
+    <div id="events-list"></div>
+</div>
+
+{% endblock %}
